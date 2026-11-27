@@ -42,6 +42,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Install 7-Zip for release archive tests
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y 7zip
+
       - name: Unit tests and manifests
         run: |
           python3 -m unittest discover -s tests -v

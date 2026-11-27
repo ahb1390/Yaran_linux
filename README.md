@@ -162,8 +162,9 @@ could not boot via BIOS.
   download and verify them.
 - **Releases:** publishing a GitHub release triggers
   [the release workflow](https://github.com/ahb1390/Yaran_linux/actions/workflows/release.yml),
-  which rebuilds all four images and attaches the ISOs and checksums to the
-  release. No release has been published yet (🟡).
+  which rebuilds all four images and attaches multi-volume 7z archives
+  (.7z.001, .7z.002, and so on) with volume and original-ISO checksums.
+  See [Releases](docs/releases.md) for Windows and Linux extraction steps.
 
 Verify any downloaded image before use:
 
