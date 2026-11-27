@@ -125,7 +125,7 @@ jobs:
           echo "All multi-volume 7z archives and checksums passed verification."
       - name: Publish release assets
         if: inputs.release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ github.event.release.tag_name }}
           fail_on_unmatched_files: true
@@ -133,3 +133,10 @@ jobs:
             output/*.7z.[0-9]*
             output/*.7z.parts.sha256
             output/*.iso.sha256
+      - name: Append download instructions to release notes
+        if: inputs.release && inputs.artifact == 'yaran-amd64-minimal'
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ github.event.release.tag_name }}
+          body_path: docs/release-download-instructions.md
+          append_body: true

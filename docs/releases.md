@@ -15,7 +15,9 @@ and verified.
 
 CI artifacts keep the original ISO so testers can inspect or boot it directly.
 Official releases use multi-volume 7z archives to keep every individual
-GitHub asset below the 2 GiB per-file limit.
+GitHub asset below the 2 GiB per-file limit. After the archive assets are
+uploaded, the workflow appends the Windows and Linux extraction instructions
+to the release description automatically.
 
 ## How release packaging works
 

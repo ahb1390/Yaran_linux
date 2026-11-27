@@ -132,8 +132,16 @@ class ReleaseArchiveWorkflowTest(unittest.TestCase):
         self.assertIn("output/*.sha256", artifact)
 
     def test_release_packaging_never_runs_for_regular_builds(self):
-        self.assertEqual(self.text.count("if: inputs.release"), 5)
+        self.assertEqual(self.text.count("if: inputs.release"), 6)
         self.assertIn("default: false", self.text)
+
+    def test_download_instructions_are_appended_once_by_the_minimal_job(self):
+        step = self.text.split("name: Append download instructions to release notes", 1)[1]
+        self.assertIn("inputs.artifact == 'yaran-amd64-minimal'", step)
+        self.assertIn("uses: softprops/action-gh-release@v3", step)
+        self.assertIn("body_path: docs/release-download-instructions.md", step)
+        self.assertIn("append_body: true", step)
+        self.assertTrue((ROOT / "docs" / "release-download-instructions.md").is_file())
 
 
 class TestDependenciesTest(unittest.TestCase):
