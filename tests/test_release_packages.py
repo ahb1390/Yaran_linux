@@ -93,9 +93,13 @@ class ReleasePackageRoundTripTest(unittest.TestCase):
         self.assertTrue(rebuilt_iso.is_file())
         self.assertEqual(rebuilt_iso.read_bytes(), payload)
 
+        shutil.copy2(
+            self.out / f"{iso_name}.sha256",
+            extract_dir / f"{iso_name}.sha256",
+        )
         iso_check = subprocess.run(
             ["sha256sum", "--check", f"{iso_name}.sha256"],
-            cwd=self.out,
+            cwd=extract_dir,
             capture_output=True,
             text=True,
         )

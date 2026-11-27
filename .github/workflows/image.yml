@@ -109,8 +109,8 @@ jobs:
               sha256sum --check -- "$manifest"
               7z t "${volumes[0]}"
               expected=$(awk 'NR == 1 { print $1 }' "${base}.iso.sha256")
-              actual=$(7z e -so "${volumes[0]}" "${base}.iso" | sha256sum | awk '{print $1}')
-              if [[ $actual != "$expected" ]]; then
+              archive_hash=$(7z e -so "${volumes[0]}" "${base}.iso" | sha256sum | awk '{print $1}')
+              if [[ $archive_hash != "$expected" ]]; then
                 echo "::error file=${checksum}::archive payload checksum does not match the original ISO"
                 exit 1
               fi
